@@ -1,19 +1,20 @@
 ---
-import '../styles/global.css';
-import { translations, defaultLang } from '../i18n/translations';
+import "../styles/global.css";
+import { translations, defaultLang } from "../i18n/translations";
 
 interface Props {
-	title: string;
-	description?: string;
+  title: string;
+  description?: string;
 }
 
 const { title, description = "MetNet Technology Consulting" } = Astro.props;
 const toAsciiJson = (value: unknown) =>
-	JSON.stringify(value)
-		.replace(/</g, '\\u003c')
-		.replace(/[\u007f-\uffff]/g, (char) =>
-			`\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`
-		);
+  JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(
+      /[\u007f-\uffff]/g,
+      (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`,
+    );
 const translationsJson = toAsciiJson(translations);
 const i18nScript = `const TRANSLATIONS = ${translationsJson};
 const DEFAULT_LANG = ${JSON.stringify(defaultLang)};
@@ -86,43 +87,175 @@ document.addEventListener('astro:page-load', () => applyTranslations(currentLang
 
 <!doctype html>
 <html lang="es" class="scroll-smooth">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-		<meta name="generator" content={Astro.generator} />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <meta name="generator" content={Astro.generator} />
     <!-- Preconnect to Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-		<title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
     <script is:inline>
       // Support for dark mode toggle on load
       const theme = (() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-          return localStorage.getItem('theme');
+        if (
+          typeof localStorage !== "undefined" &&
+          localStorage.getItem("theme")
+        ) {
+          return localStorage.getItem("theme");
         }
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          return 'dark';
+        if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          return "dark";
         }
-        return 'light';
+        return "light";
       })();
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
+      if (theme === "dark") {
+        document.documentElement.classList.add("dark");
       } else {
-        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.remove("dark");
       }
-      window.localStorage.setItem('theme', theme);
+      window.localStorage.setItem("theme", theme);
     </script>
-    <script is:inline set:html={i18nScript}></script>
-	</head>
-	<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased selection:bg-primary/30 transition-colors duration-300">
-    <div class="fixed inset-0 z-[-1] pointer-events-none overflow-hidden" id="parallax-bg">
-      <div class="absolute inset-0 opacity-20 dark:opacity-10" style="background-image: radial-gradient(circle at 2px 2px, #009af6 1px, transparent 0); background-size: 40px 40px; transform: translateZ(-1px) scale(2);"></div>
+    <script is:inline set:html={i18nScript} />
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased selection:bg-primary/30 transition-colors duration-300"
+  >
+    <div
+      class="fixed inset-0 z-[-1] pointer-events-none overflow-hidden"
+      id="parallax-bg"
+    >
+      <div
+        class="absolute inset-0 opacity-20 dark:opacity-10"
+        style="background-image: radial-gradient(circle at 2px 2px, #009af6 1px, transparent 0); background-size: 40px 40px; transform: translateZ(-1px) scale(2);"
+      >
+      </div>
     </div>
-		<slot />
-	</body>
+    <slot />
+
+    <!-- 🔥 AVATAR FLOAT + MODAL PRO -->
+    <div id="avatar-widget" class="fixed bottom-6 left-6 z-50">
+      <!-- BOTÓN -->
+      <button class="relative group">
+        <!-- avatar -->
+        <div
+          class="w-36 h-36 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-2xl"
+        >
+          <img
+            src="/logos/jose.png.png"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- 🔥 BOTÓN CON ID -->
+        <div class="absolute inset-0 flex items-center justify-center">
+          <span
+            id="chat-now-btn"
+            class="bg-primary text-white text-sm font-semibold px-4 py-2 rounded-full shadow-lg cursor-pointer
+            transition-all duration-300 hover:bg-primary/80 hover:scale-105"
+          >
+            Chat now
+          </span>
+        </div>
+      </button>
+    </div>
+
+    <!-- 🔥 MODAL -->
+    <div
+      id="avatar-modal"
+      class="hidden fixed inset-0 z-[999] flex items-center justify-center bg-black/50 backdrop-blur-sm"
+    >
+      <!-- CARD -->
+      <div
+        class="relative w-[90%] max-w-2xl rounded-2xl overflow-hidden shadow-2xl bg-white dark:bg-slate-900"
+      >
+        <!-- CERRAR -->
+        <button
+          id="avatar-close"
+          class="absolute top-3 right-3 z-10 text-white text-xl bg-black/40 hover:bg-black/60 rounded-full w-8 h-8 flex items-center justify-center"
+        >
+          ✕
+        </button>
+
+        <!-- 🔥 IFRAME RECORTADO -->
+        <div class="w-full overflow-hidden rounded-b-2xl bg-black">
+          <iframe
+            src="https://embed.liveavatar.com/v1/31ed9607-24ed-4dad-ad50-525d33cd9583"
+            allow="microphone"
+            class="w-full h-[380px] -translate-y-[-0px]"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔥 SCRIPT -->
+    <script is:inline>
+      document.addEventListener("DOMContentLoaded", () => {
+        const chatBtn = document.getElementById("chat-now-btn");
+        const modal = document.getElementById("avatar-modal");
+        const close = document.getElementById("avatar-close");
+
+        // 🔥 SOLO este botón abre
+        chatBtn?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          modal.classList.remove("hidden");
+        });
+
+        // cerrar
+        close?.addEventListener("click", () => {
+          modal.classList.add("hidden");
+        });
+
+        modal?.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            modal.classList.add("hidden");
+          }
+        });
+      });
+    </script>
+
+    <!-- 🔥 ANIMACIONES -->
+    <style>
+      /* entrada modal */
+      #avatar-modal > div {
+        animation: scaleIn 0.25s ease;
+      }
+
+      @keyframes scaleIn {
+        from {
+          transform: scale(0.9);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* flotación avatar */
+      #avatar-widget button {
+        animation: floatAvatar 3.5s ease-in-out infinite;
+      }
+
+      @keyframes floatAvatar {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+    </style>
+  </body>
 </html>

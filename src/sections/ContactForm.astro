@@ -1,0 +1,97 @@
+---
+
+---
+
+<section
+  id="contact-form"
+  class="py-24 bg-background-light dark:bg-background-dark text-slate-900 dark:text-white relative overflow-hidden"
+>
+  <!-- Glow fondo -->
+  <div
+    class="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 blur-[120px] rounded-full pointer-events-none"
+  ></div>
+
+  <div class="max-w-3xl mx-auto px-4 text-center relative z-10">
+    
+    <!-- Título -->
+    <h2 class="text-4xl md:text-5xl font-extrabold mb-6 opacity-0 animate-fade-up" data-i18n="form.title">
+      Déjanos tus datos
+    </h2>
+
+    <p class="text-slate-600 dark:text-slate-400 mb-12 opacity-0 animate-fade-up delay-200" data-i18n="form.subtitle">
+      Te responderemos lo más rápido posible.
+    </p>
+
+    <!-- 🔥 CARD MEJORADA -->
+    <div
+      class="form-card group relative
+             bg-white/90 dark:bg-slate-800/60
+             backdrop-blur-md
+             p-8 md:p-10
+             rounded-3xl
+             border border-slate-200 dark:border-slate-700
+             transition-all duration-500
+             hover:shadow-2xl hover:shadow-primary/10
+             hover:scale-[1.01]
+             overflow-hidden opacity-0 animate-fade-up delay-300"
+    >
+      <!-- Glow hover -->
+      <div
+  class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
+></div>
+
+      <!-- FORM -->
+      <div
+        class="hs-form-frame w-full text-left"
+        data-region="na1"
+        data-form-id="f56d785d-930d-4071-9769-7c0800052a6c"
+        data-portal-id="51192597"
+      ></div>
+    </div>
+
+  </div>
+
+  <!-- HubSpot -->
+  <script is:inline src="https://js.hsforms.net/forms/embed/51192597.js"></script>
+</section>
+
+<!-- JS interacción (focus glow) -->
+<script is:inline>
+  document.addEventListener("focusin", (e) => {
+    if (e.target.closest(".hs-form-frame")) {
+      document.querySelector(".form-card")?.classList.add("active-form");
+    }
+  });
+
+  document.addEventListener("focusout", (e) => {
+    if (e.target.closest(".hs-form-frame")) {
+      document.querySelector(".form-card")?.classList.remove("active-form");
+    }
+  });
+</script>
+
+<!-- Animaciones -->
+<style>
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .delay-200 {
+    animation-delay: 0.2s;
+  }
+
+  .delay-300 {
+    animation-delay: 0.3s;
+  }
+</style>
