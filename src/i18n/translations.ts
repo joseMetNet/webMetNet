@@ -199,11 +199,15 @@ export const translations = {
     form: {
       title: "Déjanos tus datos",
       subtitle: "Te responderemos lo más rápido posible.",
+      ctaTitle: "Completa el formulario",
+      ctaDesc: "Haz clic aquí para enviarnos tus datos y nos pondremos en contacto contigo.",
+      ctaButton: "Abrir formulario",
+      formTitle: "Formulario de contacto",
     },
-      avatar: {
-        title: "Habla con nuestro asistente",
-      }
+    avatar: {
+      title: "Habla con nuestro asistente",
     },
+  },
   en: {
     meta: {
       title: "MetNet - Technology Consulting",
@@ -288,7 +292,7 @@ export const translations = {
       hours: "Dev hours",
     },
     ai: {
-      eyebrow: "AI Ready  AI Enabled",
+      eyebrow: "AI Ready · AI Enabled",
       title: "Beyond speed: applied intelligence.",
       desc: "At MetNet we reinforce our commitment to help every client choose the right technology. We guide your evolution with experts at the digital frontier.",
       capabilities: {
@@ -401,6 +405,10 @@ export const translations = {
     form: {
       title: "Leave us your details",
       subtitle: "We will get back to you as soon as possible.",
+      ctaTitle: "Fill out the form",
+      ctaDesc: "Click here to send us your details and we will contact you.",
+      ctaButton: "Open form",
+      formTitle: "Contact form",
     },
     avatar: {
       title: "Talk to our assistant",
