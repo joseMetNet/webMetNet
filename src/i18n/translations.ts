@@ -207,6 +207,78 @@ export const translations = {
     avatar: {
       title: "Habla con nuestro asistente",
     },
+    successStories: {
+  title: "Transformamos procesos,",
+  titleHighlight: "generamos resultados.",
+
+  more: "más",
+  less: "menos",
+
+  cards: {
+    missionServir: {
+      subtitle: "Misión Servir",
+      title: "Optimización y control de insumos",
+      description:
+        "Acompañamos a Misión Servir en la transformación de su proceso de administración de insumos y control presupuestal. Cuando iniciamos el proyecto, Misión Servir contaba con más de 300 empleados y administraba sus solicitudes de insumos, órdenes de compra y remisiones mediante archivos de Excel. Aunque el proceso era organizado, el crecimiento de la operación hacía cada vez más complejo controlar inventarios, presupuestos y compras por centro de costo. Desde MetNet desarrollamos una plataforma centralizada donde las supervisoras podían registrar en tiempo real las necesidades de insumos, permitiendo automatizar la generación de órdenes de compra, consolidar productos por proveedor y controlar el presupuesto asignado a cada cliente.",
+
+      checks: [
+        "Tener control visual del presupuesto y del inventario disponible en bodega.",
+        "Mejorar la trazabilidad de los insumos solicitados por cada centro de costo.",
+        "Ahorro presupuestado de más de $200.000.000 COP anuales."
+      ],
+
+      stats: {
+        efficiency: "Incremento de la eficiencia operativa",
+        humanError: "Reducción del error humano"
+      }
+    },
+
+    sacma: {
+      subtitle: "SACMA",
+      title: "Optimización y control de insumos",
+      description:
+        "Acompañamos en la transformación de su proceso de administración de insumos y control presupuestal.",
+
+      checks: [
+        "Tener control visual del presupuesto y del inventario disponible en bodega.",
+        "Mejorar la trazabilidad de los insumos solicitados por cada centro de costo."
+      ],
+
+      stats: {
+        efficiency: "Incremento de la eficiencia operativa",
+        humanError: "Incremento de la eficiencia operativa"
+      }
+    },
+
+    bulkUpload: {
+      subtitle: "Carga Masiva",
+      title: "Optimización y control de insumos",
+      description:
+        "Acompañamos en la transformación de su proceso de administración de insumos y control presupuestal.",
+
+      checks: [
+        "Tener control visual del presupuesto y del inventario disponible en bodega.",
+        "Mejorar la trazabilidad de los insumos solicitados por cada centro de costo."
+      ],
+
+      stats: {
+        efficiency: "Incremento de la eficiencia operativa",
+        humanError: "Incremento de la eficiencia operativa"
+      }
+    }
+  },
+
+  summary: {
+    paragraph1:
+      "Acompañamos a Misión Servir en la transformación de su proceso de administración de insumos y control presupuestal.",
+
+    paragraph2:
+      "Cuando iniciamos el proyecto, Misión Servir contaba con más de 300 empleados y administraba sus solicitudes de insumos, órdenes de compra y remisiones mediante archivos de Excel. Aunque el proceso era organizado, el crecimiento de la operación hacía cada vez más complejo controlar inventarios, presupuestos y compras por centro de costo.",
+
+    paragraph3:
+      "Desde MetNet desarrollamos una plataforma centralizada donde las supervisoras podían registrar en tiempo real las necesidades de insumos, permitiendo automatizar la generación de órdenes de compra, consolidar productos por proveedor y controlar el presupuesto asignado a cada cliente."
+  }
+},
   },
   en: {
     meta: {
@@ -413,5 +485,77 @@ export const translations = {
     avatar: {
       title: "Talk to our assistant",
     },
+    successStories: {
+  title: "We transform processes,",
+  titleHighlight: "we generate results.",
+
+  more: "more",
+  less: "less",
+
+  cards: {
+    missionServir: {
+      subtitle: "Misión Servir",
+      title: "Supply optimization and control",
+      description:
+        "We supported Misión Servir in transforming its supply management and budget control process. When we started the project, Misión Servir had more than 300 employees and managed supply requests, purchase orders, and delivery notes through Excel files. Although the process was organized, the growth of the operation made it increasingly difficult to control inventory, budgets, and purchases by cost center. At MetNet, we developed a centralized platform where supervisors could register supply needs in real time, automating the generation of purchase orders, consolidating products by supplier, and controlling the budget assigned to each client.",
+
+      checks: [
+        "Visual control of the budget and inventory available in the warehouse.",
+        "Improved traceability of supplies requested by each cost center.",
+        "Budgeted savings of more than COP $200,000,000 annually."
+      ],
+
+      stats: {
+        efficiency: "Increase in operational efficiency",
+        humanError: "Reduction in human error"
+      }
+    },
+
+    sacma: {
+      subtitle: "SACMA",
+      title: "Supply optimization and control",
+      description:
+        "We supported the transformation of the supply management and budget control process.",
+
+      checks: [
+        "Visual control of the budget and inventory available in the warehouse.",
+        "Improved traceability of supplies requested by each cost center."
+      ],
+
+      stats: {
+        efficiency: "Increase in operational efficiency",
+        humanError: "Increase in operational efficiency"
+      }
+    },
+
+    bulkUpload: {
+      subtitle: "Bulk Upload",
+      title: "Supply optimization and control",
+      description:
+        "We supported the transformation of the supply management and budget control process.",
+
+      checks: [
+        "Visual control of the budget and inventory available in the warehouse.",
+        "Improved traceability of supplies requested by each cost center."
+      ],
+
+      stats: {
+        efficiency: "Increase in operational efficiency",
+        humanError: "Increase in operational efficiency"
+      }
+    }
+  },
+
+  summary: {
+    paragraph1:
+      "We supported Misión Servir in transforming its supply management and budget control process.",
+
+    paragraph2:
+      "When we started the project, Misión Servir had more than 300 employees and managed supply requests, purchase orders, and delivery notes through Excel files. Although the process was organized, the growth of the operation made it increasingly difficult to control inventory, budgets, and purchases by cost center.",
+
+    paragraph3:
+      "At MetNet, we developed a centralized platform where supervisors could register supply needs in real time, automating the generation of purchase orders, consolidating products by supplier, and controlling the budget assigned to each client."
+  }
+},
   },
 };

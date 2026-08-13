@@ -1,0 +1,913 @@
+---
+// SuccessHIstories.astro
+
+const cards = [
+  {
+    id: "missionServir",
+    logo: "../public/logos/misionServir.png",
+    stats: [
+      {
+        value: "+30%",
+        type: "cyan",
+      },
+      {
+        value: "90%",
+        darkValue: "-90%",
+        type: "orange",
+      },
+    ],
+  },
+
+  {
+    id: "sacma",
+    logo: "logos\\sacma.png",
+    stats: [
+      {
+        value: "+30%",
+        type: "cyan",
+      },
+      {
+        value: "90%",
+        darkValue: "-90%",
+        type: "orange",
+      },
+    ],
+  },
+
+  {
+    id: "bulkUpload",
+    logo: "logos\\Frame 559.png",
+    stats: [
+      {
+        value: "+30%",
+        type: "cyan",
+      },
+      {
+        value: "90%",
+        darkValue: "-90%",
+        type: "orange",
+      },
+    ],
+  },
+];
+---
+
+<style lang="scss" is:global>
+
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@700&display=swap');
+
+
+  // =====================================================
+  // TIPOGRAFÍAS
+  // =====================================================
+
+  .font-nunito {
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .font-quicksand {
+    font-family: 'Quicksand', sans-serif;
+  }
+
+
+  // =====================================================
+  // SOMBRA AZUL - SUBTITLE
+  // =====================================================
+
+  .card-subtitle-glow {
+    text-shadow:
+      0 0 6px rgba(0, 154, 246, 0.35),
+      0 0 12px rgba(0, 154, 246, 0.25);
+
+    .dark & {
+      text-shadow:
+        0 0 6px rgba(0, 154, 246, 0.55),
+        0 0 14px rgba(0, 154, 246, 0.4);
+    }
+  }
+
+
+  // =====================================================
+  // SOMBRA AZUL - TITLE
+  // =====================================================
+
+  .card-title-glow {
+    text-shadow:
+      0 0 5px rgba(0, 154, 246, 0.25),
+      0 0 10px rgba(0, 154, 246, 0.18);
+
+    .dark & {
+      text-shadow:
+        0 0 6px rgba(0, 154, 246, 0.5),
+        0 0 14px rgba(0, 154, 246, 0.35);
+    }
+  }
+
+
+  // =====================================================
+  // SECCIÓN
+  // =====================================================
+
+  .success-stories-section {
+    background: #f8fafc;
+    min-height: 1000px;
+  }
+
+
+  // =====================================================
+  // TARJETAS
+  // =====================================================
+
+  .theme-card {
+    background:
+      linear-gradient(
+        110deg,
+        rgba(197, 232, 250, 0.78) 0%,
+        rgba(242, 249, 253, 0.96) 40%,
+        rgba(255, 255, 255, 0.98) 100%
+      );
+
+    border: 1px solid rgba(219, 234, 254, 0.9);
+
+    box-shadow:
+      0 8px 30px rgba(15, 23, 42, 0.025),
+      inset 0 0 30px rgba(0, 154, 246, 0.025);
+
+    border-radius: 28px;
+  }
+
+
+  // =====================================================
+  // CAJA DE DESCRIPCIÓN
+  // =====================================================
+
+  .theme-inner-box {
+    background: rgba(255, 255, 255, 0.9);
+
+    border: 1px solid rgba(255, 255, 255, 0.95);
+
+    box-shadow:
+      0 2px 10px rgba(15, 23, 42, 0.015);
+
+    border-radius: 25px;
+  }
+
+
+  // =====================================================
+  // DESCRIPCIÓN EXPANDIBLE
+  // =====================================================
+
+  .description-wrapper {
+    position: relative;
+  }
+
+  .description-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .description-toggle {
+    display: inline-block;
+    margin-top: 2px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  .toggle-less {
+    display: none;
+  }
+
+  .description-wrapper.is-expanded {
+
+    .description-text {
+      display: block;
+      overflow: visible;
+    }
+
+    .toggle-more {
+      display: none;
+    }
+
+    .toggle-less {
+      display: inline;
+    }
+  }
+
+
+  // =====================================================
+  // ESTADÍSTICA CYAN
+  // =====================================================
+
+  .theme-pill-cyan {
+    background:
+      linear-gradient(
+        135deg,
+        rgba(231, 250, 255, 0.98) 0%,
+        rgba(195, 236, 255, 0.98) 100%
+      );
+
+    border: 1px solid rgba(103, 232, 249, 0.5);
+
+    box-shadow:
+      0 4px 18px rgba(0, 180, 216, 0.18),
+      0 0 10px rgba(34, 211, 238, 0.12);
+
+    border-radius: 24px;
+  }
+
+
+  // =====================================================
+  // ESTADÍSTICA NARANJA
+  // =====================================================
+
+  .theme-pill-orange {
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 248, 242, 0.98) 0%,
+        rgba(255, 213, 180, 0.98) 100%
+      );
+
+    border: 1px solid rgba(251, 146, 60, 0.35);
+
+    box-shadow:
+      0 4px 18px rgba(249, 115, 22, 0.18),
+      0 0 10px rgba(249, 115, 22, 0.1);
+
+    border-radius: 24px;
+  }
+
+
+  // =====================================================
+  // CHECK
+  // =====================================================
+
+  .theme-check-icon {
+    width: 24px;
+    height: 24px;
+
+    border: 2px solid #009af6;
+    border-radius: 50%;
+
+    box-shadow:
+      0 2px 7px rgba(0, 154, 246, 0.25);
+
+    flex-shrink: 0;
+  }
+
+
+  // =====================================================
+  // MODO OSCURO
+  // =====================================================
+
+  .dark .success-stories-section {
+    background: #1b1a27;
+  }
+
+  .dark .theme-card {
+    background:
+      linear-gradient(
+        110deg,
+        rgba(13, 37, 58, 0.95) 0%,
+        rgba(18, 27, 43, 0.96) 48%,
+        rgba(28, 29, 42, 0.98) 100%
+      );
+
+    border: 1px solid rgba(148, 163, 184, 0.38);
+
+    box-shadow: none;
+  }
+
+  .dark .theme-inner-box {
+    background:
+      linear-gradient(
+        110deg,
+        rgba(20, 48, 73, 0.85) 0%,
+        rgba(24, 29, 43, 0.72) 100%
+      );
+
+    border: 1px solid rgba(148, 163, 184, 0.38);
+
+    box-shadow: none;
+  }
+
+  .dark .theme-pill-cyan {
+    background:
+      linear-gradient(
+        296deg,
+        rgba(83, 191, 255, 0.52) 0%,
+        rgba(0, 154, 246, 0.5) 19%,
+        rgba(11, 68, 107, 0.52) 43%,
+        rgba(16, 30, 45, 0.58) 74%
+      );
+
+    border: 1px solid rgba(34, 211, 238, 0.22);
+
+    box-shadow:
+      0 2px 15px rgba(34, 211, 238, 0.8);
+  }
+
+  .dark .theme-pill-orange {
+    background:
+      linear-gradient(
+        296deg,
+        rgba(249, 115, 22, 0.52) 0%,
+        rgba(96, 49, 27, 0.48) 25%,
+        rgba(16, 30, 45, 0.58) 75%
+      );
+
+    border: 1px solid rgba(249, 115, 22, 0.2);
+
+    box-shadow:
+      0 2px 15px rgba(249, 115, 22, 0.8);
+  }
+
+  .dark .theme-check-icon {
+    box-shadow:
+      0 4px 8px rgba(34, 211, 238, 0.55);
+  }
+
+  .dark .text-glow-cyan {
+    text-shadow:
+      0 1px 13px rgba(34, 211, 238, 0.55);
+  }
+
+  .dark .text-glow-orange {
+    text-shadow:
+      0 1px 13px rgba(249, 115, 22, 0.55);
+  }
+
+
+  // =====================================================
+  // RESPONSIVE
+  // =====================================================
+
+  @media (max-width: 1024px) {
+
+    .success-stories-section {
+      min-height: auto;
+    }
+
+  }
+
+  @media (max-width: 640px) {
+
+    .theme-card {
+      border-radius: 24px;
+    }
+
+    .theme-inner-box {
+      border-radius: 20px;
+    }
+
+    .theme-pill-cyan,
+    .theme-pill-orange {
+      border-radius: 20px;
+    }
+
+  }
+
+</style>
+
+
+<section
+  class="
+    success-stories-section
+    py-[72px]
+    md:py-[84px]
+    px-4
+    sm:px-6
+    lg:px-8
+    transition-colors
+    duration-300
+    relative
+    overflow-hidden
+  "
+>
+
+  <div class="max-w-[1210px] mx-auto w-full">
+
+
+    <!-- =================================================
+         ENCABEZADO
+         ================================================= -->
+
+    <div class="text-center mb-[44px] md:mb-[48px]">
+
+      <h2
+        class="
+          font-nunito
+          text-[32px]
+          md:text-[36px]
+          lg:text-[40px]
+          font-bold
+          leading-[1.15]
+          tracking-[-0.5px]
+          text-[#111827]
+          dark:text-white
+          transition-colors
+        "
+        data-i18n="successStories.title"
+      >
+        Transformamos procesos,
+      </h2>
+
+      <h3
+        class="
+          font-nunito
+          text-[32px]
+          md:text-[36px]
+          lg:text-[40px]
+          font-bold
+          leading-[1.15]
+          tracking-[-0.5px]
+          text-[#009AF6]
+          mt-[2px]
+        "
+        data-i18n="successStories.titleHighlight"
+      >
+        generamos resultados.
+      </h3>
+
+    </div>
+
+
+    <!-- =================================================
+         TARJETAS
+         ================================================= -->
+
+    <div
+      class="
+        grid
+        grid-cols-1
+        md:grid-cols-2
+        lg:grid-cols-3
+        gap-[14px]
+        lg:gap-[14px]
+        mb-[24px]
+      "
+    >
+
+      {cards.map((card) => (
+
+        <article
+          class="
+            theme-card
+            p-[20px]
+            lg:p-[22px]
+            flex
+            flex-col
+            min-h-[562px]
+            relative
+            transition-transform
+            duration-300
+            hover:-translate-y-1
+          "
+        >
+
+
+          <!-- ==========================================
+               LOGO + TÍTULO
+               ========================================== -->
+
+          <div
+            class="
+              flex
+              items-center
+              gap-[18px]
+              min-h-[102px]
+              mb-[18px]
+            "
+          >
+
+            <!-- Logo -->
+
+            <div
+              class="
+                w-[112px]
+                h-[82px]
+                flex-shrink-0
+                flex
+                items-center
+                justify-center
+              "
+            >
+
+              <img
+                src={card.logo}
+                alt="Caso de éxito"
+                class="
+                  max-w-full
+                  max-h-full
+                  object-contain
+                  transition-all
+                  duration-300
+                  dark:brightness-0
+                  dark:invert
+                "
+              />
+
+            </div>
+
+
+            <!-- Título -->
+
+            <div
+              class="
+                flex
+                flex-col
+                justify-center
+                flex-1
+                text-center
+              "
+            >
+
+              <p
+                class="
+                  card-subtitle-glow
+                  font-nunito
+                  font-semibold
+                  text-[#009AF6]
+                  text-[25px]
+                  leading-[1.1]
+                  mb-[4px]
+                  whitespace-nowrap
+                "
+                data-i18n={`successStories.cards.${card.id}.subtitle`}
+              >
+                {
+                  card.id === "missionServir"
+                    ? "Misión Servir"
+                    : card.id === "sacma"
+                      ? "SACMA"
+                      : "Carga Masiva"
+                }
+              </p>
+
+
+              <h4
+                class="
+                  card-title-glow
+                  font-nunito
+                  font-bold
+                  text-[23px]
+                  lg:text-[24px]
+                  leading-[1.12]
+                  tracking-[-0.3px]
+                  text-[#111827]
+                  dark:text-white
+                "
+                data-i18n={`successStories.cards.${card.id}.title`}
+              >
+                Optimización y control de insumos
+              </h4>
+
+            </div>
+
+          </div>
+
+
+          <!-- ==========================================
+               DESCRIPCIÓN
+               ========================================== -->
+
+          <div
+            class="
+              theme-inner-box
+              relative
+              px-[18px]
+              py-[15px]
+              mb-[28px]
+              min-h-[91px]
+            "
+          >
+
+            <div class="description-wrapper">
+
+              <p
+                class="
+                  description-text
+                  font-nunito
+                  text-[14px]
+                  lg:text-[15px]
+                  leading-[1.4]
+                  text-[#111827]
+                  dark:text-white/90
+                "
+              >
+
+                <span
+                  data-i18n={`successStories.cards.${card.id}.description`}
+                >
+                  {
+                    card.id === "missionServir"
+                      ? "Acompañamos a Misión Servir en la transformación de su proceso de administración de insumos y control presupuestal. Cuando iniciamos el proyecto, Misión Servir contaba con más de 300 empleados y administraba sus solicitudes de insumos, órdenes de compra y remisiones mediante archivos de Excel. Aunque el proceso era organizado, el crecimiento de la operación hacía cada vez más complejo controlar inventarios, presupuestos y compras por centro de costo. Desde MetNet desarrollamos una plataforma centralizada donde las supervisoras podían registrar en tiempo real las necesidades de insumos, permitiendo automatizar la generación de órdenes de compra, consolidar productos por proveedor y controlar el presupuesto asignado a cada cliente."
+                      : "Acompañamos en la transformación de su proceso de administración de insumos y control presupuestal."
+                  }
+                </span>
+
+              </p>
+
+
+              <button
+                type="button"
+                class="
+                  description-toggle
+                  font-nunito
+                  text-[#F97316]
+                  font-semibold
+                  ml-[4px]
+                  hover:underline
+                  cursor-pointer
+                  bg-transparent
+                  border-0
+                  p-0
+                "
+              >
+
+                <span
+                  class="toggle-more"
+                  data-i18n="successStories.more"
+                >
+                  más
+                </span>
+
+                <span
+                  class="toggle-less"
+                  data-i18n="successStories.less"
+                >
+                  menos
+                </span>
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- ==========================================
+               CHECKS
+               ========================================== -->
+
+          <ul class="space-y-[13px] mb-[30px] flex-grow">
+
+            {[0, 1, 2].map((index) => (
+
+              <li
+                class={`
+                  flex
+                  items-start
+                  gap-[10px]
+                  ${
+                    index === 2 && card.id !== "missionServir"
+                      ? "hidden"
+                      : ""
+                  }
+                `}
+              >
+
+                <div
+                  class="
+                    theme-check-icon
+                    flex
+                    items-center
+                    justify-center
+                    mt-[1px]
+                  "
+                >
+
+                  <svg
+                    class="w-[14px] h-[14px] text-[#009AF6]"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+
+                  </svg>
+
+                </div>
+
+
+                <span
+                  class="
+                    font-nunito
+                    text-[14px]
+                    lg:text-[15px]
+                    leading-[1.35]
+                    text-[#111827]
+                    dark:text-white/90
+                  "
+                  data-i18n={`successStories.cards.${card.id}.checks.${index}`}
+                >
+                  {
+                    index === 0
+                      ? "Tener control visual del presupuesto y del inventario disponible en bodega."
+                      : index === 1
+                        ? "Mejorar la trazabilidad de los insumos solicitados por cada centro de costo."
+                        : "Ahorro presupuestado de más de $200.000.000 COP anuales."
+                  }
+                </span>
+
+              </li>
+
+            ))}
+
+          </ul>
+
+
+          <!-- ==========================================
+               ESTADÍSTICAS
+               ========================================== -->
+
+          <div class="grid grid-cols-2 gap-[7px] mt-auto">
+
+            {card.stats.map((stat) => (
+
+              <div
+                class={`
+                  ${
+                    stat.type === "cyan"
+                      ? "theme-pill-cyan"
+                      : "theme-pill-orange"
+                  }
+
+                  flex
+                  flex-col
+                  justify-center
+                  px-[11px]
+                  lg:px-[13px]
+                  py-[12px]
+                  h-[114px]
+                  lg:h-[115px]
+
+                  transition-transform
+                  duration-300
+                  hover:scale-[1.02]
+                `}
+              >
+
+                <!-- Valor -->
+
+                <span
+                  class={`
+                    font-nunito
+                    font-bold
+                    text-[28px]
+                    lg:text-[29px]
+                    leading-none
+                    mb-[7px]
+
+                    ${
+                      stat.type === "cyan"
+                        ? "text-[#009AF6] dark:text-[#02A2F4] dark:text-glow-cyan"
+                        : "text-[#F97316] dark:text-glow-orange"
+                    }
+                  `}
+                >
+
+                  <span class="dark:hidden">
+                    {stat.value}
+                  </span>
+
+                  <span class="hidden dark:inline">
+                    {stat.darkValue ?? stat.value}
+                  </span>
+
+                </span>
+
+
+                <span
+                  class="
+                    font-nunito
+                    font-semibold
+                    text-[12px]
+                    lg:text-[13px]
+                    leading-[1.12]
+                    text-[#111827]
+                    dark:text-white
+                    max-w-[135px]
+                  "
+                  data-i18n={
+                    stat.type === "cyan"
+                      ? `successStories.cards.${card.id}.stats.efficiency`
+                      : `successStories.cards.${card.id}.stats.humanError`
+                  }
+                >
+                  {
+                    stat.type === "cyan"
+                      ? "Incremento de la eficiencia operativa"
+                      : "Reducción del error humano"
+                  }
+                </span>
+
+              </div>
+
+            ))}
+
+          </div>
+
+        </article>
+
+      ))}
+
+    </div>
+
+
+    <!-- =================================================
+         RESUMEN INFERIOR
+         ================================================= -->
+
+    <div
+      class="
+        theme-card
+        px-[24px]
+        md:px-[34px]
+        lg:px-[36px]
+        py-[25px]
+        md:py-[29px]
+        transition-transform
+        duration-300
+        hover:-translate-y-1
+      "
+    >
+
+      <p
+        class="
+          font-nunito
+          text-[14px]
+          md:text-[15px]
+          leading-[1.48]
+          text-[#111827]
+          dark:text-white/90
+        "
+      >
+
+        <span data-i18n="successStories.summary.paragraph1">
+          Acompañamos a Misión Servir en la transformación de su proceso de
+          administración de insumos y control presupuestal.
+        </span>
+
+        <br />
+
+        <span data-i18n="successStories.summary.paragraph2">
+          Cuando iniciamos el proyecto, Misión Servir contaba con más de 300
+          empleados y administraba sus solicitudes de insumos, órdenes de compra
+          y remisiones mediante archivos de Excel. Aunque el proceso era
+          organizado, el crecimiento de la operación hacía cada vez más complejo
+          controlar inventarios, presupuestos y compras por centro de costo.
+        </span>
+
+        <br />
+
+        <span data-i18n="successStories.summary.paragraph3">
+          Desde MetNet desarrollamos una plataforma centralizada donde las
+          supervisoras podían registrar en tiempo real las necesidades de
+          insumos, permitiendo automatizar la generación de órdenes de compra,
+          consolidar productos por proveedor y controlar el presupuesto
+          asignado a cada cliente.
+        </span>
+
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<script>
+
+  document.addEventListener("click", (event) => {
+
+    const target = event.target as HTMLElement;
+
+    const button = target.closest(".description-toggle");
+
+    if (!button) {
+      return;
+    }
+
+    const wrapper = button.closest(".description-wrapper");
+
+    if (!wrapper) {
+      return;
+    }
+
+    wrapper.classList.toggle("is-expanded");
+
+  });
+
+</script>
