@@ -217,14 +217,14 @@ export const translations = {
   cards: {
     missionServir: {
       subtitle: "Misión Servir",
-      title: "Optimización y control de insumos",
+      title: "Gestión inteligente de personal",
       description:
-        "Acompañamos a Misión Servir en la transformación de su proceso de administración de insumos y control presupuestal. Cuando iniciamos el proyecto, Misión Servir contaba con más de 300 empleados y administraba sus solicitudes de insumos, órdenes de compra y remisiones mediante archivos de Excel. Aunque el proceso era organizado, el crecimiento de la operación hacía cada vez más complejo controlar inventarios, presupuestos y compras por centro de costo. Desde MetNet desarrollamos una plataforma centralizada donde las supervisoras podían registrar en tiempo real las necesidades de insumos, permitiendo automatizar la generación de órdenes de compra, consolidar productos por proveedor y controlar el presupuesto asignado a cada cliente.",
+        "Apoyamos a Misión Servir en la transformación digital de su operación de aseo institucional. Cuando iniciamos el proyecto, Misión Servir contaba con más de 300 empleados distribuidos en distintos centros de costo. Desarrollamos una plataforma a la medida que centraliza el control de insumos de limpieza, la administración de los centros de costo y su disponibilidad, el proceso de contratación, la gestión documental de todo el personal, la administración de los supernumerarios y el proceso de nómina, todo en un solo lugar.",
 
       checks: [
-        "Tener control visual del presupuesto y del inventario disponible en bodega.",
-        "Mejorar la trazabilidad de los insumos solicitados por cada centro de costo.",
-        "Ahorro presupuestado de más de $200.000.000 COP anuales."
+        "Control visual de insumos de aseo y disponibilidad de presupuesto por centro de costo.",
+        "Proceso de contratación simplificado con gestión documental centralizada.",
+        "Administración automatizada de supernumerarios y nómina."
       ],
 
       stats: {
@@ -235,48 +235,49 @@ export const translations = {
 
     sacma: {
       subtitle: "SACMA",
-      title: "Optimización y control de insumos",
+      title: "Control totalde proyectos de construcción",
       description:
-        "Acompañamos en la transformación de su proceso de administración de insumos y control presupuestal.",
+        "Apoyamos a SACMA en la transformación de su gestión de inventario de materiales y control de costos en sus proyectos de construcción. Desarrollamos una plataforma a la medida que le permite a la compañía llevar un control visual del presupuesto y del inventario de materiales disponible en cada obra, además de mejorar la trazabilidad de los insumos solicitados por cada centro de costo, reduciendo pérdidas de material y generando ahorros para la compañía.",
 
       checks: [
-        "Tener control visual del presupuesto y del inventario disponible en bodega.",
-        "Mejorar la trazabilidad de los insumos solicitados por cada centro de costo."
+        "Control visual del presupuesto de sus proyectos e inventario de materiales disponible por obra.",
+        "Trazabilidad mejorada de los insumos solicitados por cada centro de costo."
       ],
 
       stats: {
         efficiency: "Incremento de la eficiencia operativa",
-        humanError: "Incremento de la eficiencia operativa"
+        humanError: "Aumento en control de proyectos e inventario"
       }
     },
 
     bulkUpload: {
       subtitle: "Carga Masiva",
-      title: "Optimización y control de insumos",
+      title: "Coordinación eficiente de flotas",
       description:
-        "Acompañamos en la transformación de su proceso de administración de insumos y control presupuestal.",
+        "Apoyamos a Carga Masiva en la transformación de la recepción de documentación de conductores y vehículos, y en la coordinación de sus despachos. Desarrollamos una plataforma a la medida para gestionar la recepción de hojas de vida de conductores y documentación vehicular, hacer seguimiento a los cumplidos, coordinar los enturnamientos y organizar de forma ordenada el despacho de los envíos, logrando un retorno de la inversión en menos de 6 meses.",
 
       checks: [
-        "Tener control visual del presupuesto y del inventario disponible en bodega.",
-        "Mejorar la trazabilidad de los insumos solicitados por cada centro de costo."
+        "Recepción y validación ágil de hojas de vida de conductores y documentación vehicular.",
+        "Coordinación organizada de enturnamientos y despacho de envíos.",
+        "Retorno de la inversión logrado en menos de 6 meses."
       ],
 
       stats: {
-        efficiency: "Incremento de la eficiencia operativa",
-        humanError: "Incremento de la eficiencia operativa"
+        efficiency: "Aumento en capacidad de recolección de documentos",
+        humanError: "Reducción en error humano y automatización en recolección documental"
       }
     }
   },
 
   summary: {
     paragraph1:
-      "Acompañamos a Misión Servir en la transformación de su proceso de administración de insumos y control presupuestal.",
+      "En MetNet acompañamos a empresas que enfrentan el reto de crecer sin perder el control de su operación. Con frecuencia el crecimiento llega antes que los procesos: equipos gestionando información crítica en hojas de cálculo, decisiones que se toman sin visibilidad completa y tiempo que se pierde en tareas que deberían ser automáticas.",
 
     paragraph2:
-      "Cuando iniciamos el proyecto, Misión Servir contaba con más de 300 empleados y administraba sus solicitudes de insumos, órdenes de compra y remisiones mediante archivos de Excel. Aunque el proceso era organizado, el crecimiento de la operación hacía cada vez más complejo controlar inventarios, presupuestos y compras por centro de costo.",
+      " Antes de proponer una solución, entendemos a profundidad el dolor real de cada negocio. Después, construimos software a la medida que conecta la operación diaria con la información que la dirección necesita para decidir.",
 
     paragraph3:
-      "Desde MetNet desarrollamos una plataforma centralizada donde las supervisoras podían registrar en tiempo real las necesidades de insumos, permitiendo automatizar la generación de órdenes de compra, consolidar productos por proveedor y controlar el presupuesto asignado a cada cliente."
+      "El resultado: procesos más eficientes, menos errores humanos y equipos que pueden enfocarse en lo que realmente agrega valor."
   }
 },
   },
@@ -493,69 +494,76 @@ export const translations = {
   less: "less",
 
   cards: {
-    missionServir: {
-      subtitle: "Misión Servir",
-      title: "Supply optimization and control",
-      description:
-        "We supported Misión Servir in transforming its supply management and budget control process. When we started the project, Misión Servir had more than 300 employees and managed supply requests, purchase orders, and delivery notes through Excel files. Although the process was organized, the growth of the operation made it increasingly difficult to control inventory, budgets, and purchases by cost center. At MetNet, we developed a centralized platform where supervisors could register supply needs in real time, automating the generation of purchase orders, consolidating products by supplier, and controlling the budget assigned to each client.",
+  missionServir: {
+    subtitle: "Misión Servir",
 
-      checks: [
-        "Visual control of the budget and inventory available in the warehouse.",
-        "Improved traceability of supplies requested by each cost center.",
-        "Budgeted savings of more than COP $200,000,000 annually."
-      ],
+    title: "Smart personnel management",
 
-      stats: {
-        efficiency: "Increase in operational efficiency",
-        humanError: "Reduction in human error"
-      }
-    },
+    description:
+      "We supported Misión Servir in the digital transformation of its institutional cleaning operation. When we started the project, Misión Servir had more than 300 employees distributed across different cost centers. We developed a custom platform that centralizes the control of cleaning supplies, cost center management and availability, the hiring process, document management for all personnel, temporary staff management, and payroll, all in one place.",
 
-    sacma: {
-      subtitle: "SACMA",
-      title: "Supply optimization and control",
-      description:
-        "We supported the transformation of the supply management and budget control process.",
+    checks: [
+      "Visual control of cleaning supplies and budget availability by cost center.",
+      "Simplified hiring process with centralized document management.",
+      "Automated management of temporary staff and payroll."
+    ],
 
-      checks: [
-        "Visual control of the budget and inventory available in the warehouse.",
-        "Improved traceability of supplies requested by each cost center."
-      ],
-
-      stats: {
-        efficiency: "Increase in operational efficiency",
-        humanError: "Increase in operational efficiency"
-      }
-    },
-
-    bulkUpload: {
-      subtitle: "Bulk Upload",
-      title: "Supply optimization and control",
-      description:
-        "We supported the transformation of the supply management and budget control process.",
-
-      checks: [
-        "Visual control of the budget and inventory available in the warehouse.",
-        "Improved traceability of supplies requested by each cost center."
-      ],
-
-      stats: {
-        efficiency: "Increase in operational efficiency",
-        humanError: "Increase in operational efficiency"
-      }
+    stats: {
+      efficiency: "Increase in operational efficiency",
+      humanError: "Reduction in human error"
     }
   },
 
-  summary: {
-    paragraph1:
-      "We supported Misión Servir in transforming its supply management and budget control process.",
+  sacma: {
+    subtitle: "SACMA",
 
-    paragraph2:
-      "When we started the project, Misión Servir had more than 300 employees and managed supply requests, purchase orders, and delivery notes through Excel files. Although the process was organized, the growth of the operation made it increasingly difficult to control inventory, budgets, and purchases by cost center.",
+    title: "Total control of construction projects",
 
-    paragraph3:
-      "At MetNet, we developed a centralized platform where supervisors could register supply needs in real time, automating the generation of purchase orders, consolidating products by supplier, and controlling the budget assigned to each client."
+    description:
+      "We supported SACMA in transforming its material inventory management and cost control processes for construction projects. We developed a custom platform that allows the company to visually control project budgets and the material inventory available at each construction site, while improving the traceability of supplies requested by each cost center, reducing material losses and generating savings for the company.",
+
+    checks: [
+      "Visual control of project budgets and material inventory available at each construction site.",
+      "Improved traceability of supplies requested by each cost center."
+    ],
+
+    stats: {
+      efficiency: "Increase in operational efficiency",
+      humanError: "Increase in project and inventory control"
+    }
+  },
+
+  bulkUpload: {
+    subtitle: "Bulk Upload",
+
+    title: "Efficient fleet coordination",
+
+    description:
+      "We supported Carga Masiva in transforming the reception of driver and vehicle documentation and the coordination of its dispatch operations. We developed a custom platform to manage driver resumes and vehicle documentation, track completed requirements, coordinate scheduling, and organize shipment dispatches, achieving a return on investment in less than six months.",
+
+    checks: [
+      "Fast reception and validation of driver resumes and vehicle documentation.",
+      "Organized coordination of scheduling and shipment dispatches.",
+      "Return on investment achieved in less than six months."
+    ],
+
+    stats: {
+      efficiency: "Increase in document collection capacity",
+      humanError: "Reduction in human error and automation in document collection"
+    }
   }
+},
+
+  summary: {
+  paragraph1:
+    "At MetNet, we support companies facing the challenge of growing without losing control of their operations. Growth often comes before processes are ready: teams managing critical information in spreadsheets, decisions made without complete visibility, and time lost on tasks that should be automated.",
+
+  paragraph2:
+    "Before proposing a solution, we gain a deep understanding of each business's real challenges. We then build custom software that connects daily operations with the information management needs to make informed decisions.",
+
+  paragraph3:
+    "The result: more efficient processes, fewer human errors, and teams that can focus on what truly adds value."
+}
 },
   },
 };

@@ -7,12 +7,13 @@ const cards = [
     logo: "../public/logos/misionServir.png",
     stats: [
       {
-        value: "+30%",
+        value: "50%",
+        darkValue: "50%",
         type: "cyan",
       },
       {
-        value: "90%",
-        darkValue: "-90%",
+        value: "30%",
+        darkValue: "30%",
         type: "orange",
       },
     ],
@@ -24,11 +25,12 @@ const cards = [
     stats: [
       {
         value: "+30%",
+        darkValue: "+30%",
         type: "cyan",
       },
       {
-        value: "90%",
-        darkValue: "-90%",
+        value: "50%",
+        darkValue: "50%",
         type: "orange",
       },
     ],
@@ -39,12 +41,13 @@ const cards = [
     logo: "logos\\Frame 559.png",
     stats: [
       {
-        value: "+30%",
+        value: "+300%",
+        darkValue: "+300%",
         type: "cyan",
       },
       {
-        value: "90%",
-        darkValue: "-90%",
+        value: "50%",
+        darkValue: "50%",
         type: "orange",
       },
     ],
@@ -271,7 +274,7 @@ const cards = [
   .dark .theme-card {
     background:
       linear-gradient(
-        110deg,
+        110deg, 
         rgba(13, 37, 58, 0.95) 0%,
         rgba(18, 27, 43, 0.96) 48%,
         rgba(28, 29, 42, 0.98) 100%
@@ -413,7 +416,7 @@ const cards = [
         "
         data-i18n="successStories.title"
       >
-        Transformamos procesos,
+        
       </h2>
 
       <h3
@@ -430,7 +433,7 @@ const cards = [
         "
         data-i18n="successStories.titleHighlight"
       >
-        generamos resultados.
+        
       </h3>
 
     </div>
@@ -563,7 +566,7 @@ const cards = [
                 "
                 data-i18n={`successStories.cards.${card.id}.title`}
               >
-                Optimización y control de insumos
+                
               </h4>
 
             </div>
@@ -656,75 +659,62 @@ const cards = [
 
           <ul class="space-y-[13px] mb-[30px] flex-grow">
 
-            {[0, 1, 2].map((index) => (
+  {(
+    card.id === "missionServir"
+      ? [0, 1, 2]
+      : card.id === "sacma"
+        ? [0, 1]
+        : [0, 1, 2]
+  ).map((index) => (
 
-              <li
-                class={`
-                  flex
-                  items-start
-                  gap-[10px]
-                  ${
-                    index === 2 && card.id !== "missionServir"
-                      ? "hidden"
-                      : ""
-                  }
-                `}
-              >
+    <li class="flex items-start gap-[10px]">
 
-                <div
-                  class="
-                    theme-check-icon
-                    flex
-                    items-center
-                    justify-center
-                    mt-[1px]
-                  "
-                >
+      <div
+        class="
+          theme-check-icon
+          flex
+          items-center
+          justify-center
+          mt-[1px]
+        "
+      >
 
-                  <svg
-                    class="w-[14px] h-[14px] text-[#009AF6]"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
+        <svg
+          class="w-[14px] h-[14px] text-[#009AF6]"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
 
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="3"
-                      d="M5 13l4 4L19 7"
-                    />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="3"
+            d="M5 13l4 4L19 7"
+          />
 
-                  </svg>
+        </svg>
 
-                </div>
+      </div>
 
+      <span
+        class="
+          font-nunito
+          text-[14px]
+          lg:text-[15px]
+          leading-[1.35]
+          text-[#111827]
+          dark:text-white/90
+        "
+        data-i18n={`successStories.cards.${card.id}.checks.${index}`}
+      >
+      </span>
 
-                <span
-                  class="
-                    font-nunito
-                    text-[14px]
-                    lg:text-[15px]
-                    leading-[1.35]
-                    text-[#111827]
-                    dark:text-white/90
-                  "
-                  data-i18n={`successStories.cards.${card.id}.checks.${index}`}
-                >
-                  {
-                    index === 0
-                      ? "Tener control visual del presupuesto y del inventario disponible en bodega."
-                      : index === 1
-                        ? "Mejorar la trazabilidad de los insumos solicitados por cada centro de costo."
-                        : "Ahorro presupuestado de más de $200.000.000 COP anuales."
-                  }
-                </span>
+    </li>
 
-              </li>
+  ))}
 
-            ))}
-
-          </ul>
+</ul>
 
 
           <!-- ==========================================
@@ -855,28 +845,19 @@ const cards = [
       >
 
         <span data-i18n="successStories.summary.paragraph1">
-          Acompañamos a Misión Servir en la transformación de su proceso de
-          administración de insumos y control presupuestal.
+          
         </span>
 
         <br />
 
         <span data-i18n="successStories.summary.paragraph2">
-          Cuando iniciamos el proyecto, Misión Servir contaba con más de 300
-          empleados y administraba sus solicitudes de insumos, órdenes de compra
-          y remisiones mediante archivos de Excel. Aunque el proceso era
-          organizado, el crecimiento de la operación hacía cada vez más complejo
-          controlar inventarios, presupuestos y compras por centro de costo.
+          
         </span>
 
         <br />
 
         <span data-i18n="successStories.summary.paragraph3">
-          Desde MetNet desarrollamos una plataforma centralizada donde las
-          supervisoras podían registrar en tiempo real las necesidades de
-          insumos, permitiendo automatizar la generación de órdenes de compra,
-          consolidar productos por proveedor y controlar el presupuesto
-          asignado a cada cliente.
+      
         </span>
 
       </p>
