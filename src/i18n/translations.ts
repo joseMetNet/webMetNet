@@ -235,7 +235,7 @@ export const translations = {
 
     sacma: {
       subtitle: "SACMA",
-      title: "Control totalde proyectos de construcción",
+      title: "Control total de proyectos de construcción",
       description:
         "Apoyamos a SACMA en la transformación de su gestión de inventario de materiales y control de costos en sus proyectos de construcción. Desarrollamos una plataforma a la medida que le permite a la compañía llevar un control visual del presupuesto y del inventario de materiales disponible en cada obra, además de mejorar la trazabilidad de los insumos solicitados por cada centro de costo, reduciendo pérdidas de material y generando ahorros para la compañía.",
 
