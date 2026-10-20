@@ -544,6 +544,14 @@ export const translations = {
 
 },
 
+townHall: {
+  eyebrow: "METNET · MICROSOFT TEAMS",
+  title: "Evento",
+  highlight: "en vivo",
+  intro: "Conéctate y participa en nuestros encuentros y transmisiones.",
+  notice: "La transmisión estará disponible durante el evento.",
+},
+
   },
 
   en: {
@@ -1094,6 +1102,14 @@ export const translations = {
 
 }
 
+},
+
+townHall: {
+  eyebrow: "METNET · MICROSOFT TEAMS",
+  title: "Live",
+  highlight: "Event",
+  intro: "Connect and participate in our events and live streams.",
+  notice: "The stream will be available during the event.",
 },
 
   },
