@@ -3,124 +3,62 @@
   class="py-12 sm:py-16 md:py-20 bg-background-light dark:bg-background-dark text-slate-900 dark:text-white relative overflow-hidden transition-colors duration-300"
 >
   <!-- Background Decorative Elements -->
-  <div
-    class="absolute top-0 left-1/4 w-48 h-48 sm:w-72 sm:h-72 bg-primary/5 rounded-full blur-[60px] sm:blur-[100px] pointer-events-none"
-  >
-  </div>
-  <div
-    class="absolute bottom-0 right-1/4 w-48 h-48 sm:w-72  ww sm:h-72 bg-accent/5 rounded-full blur-[60px] sm:blur-[100px] pointer-events-none"
-  >
-  </div>
+  <div class="absolute top-0 left-1/4 w-48 h-48 sm:w-72 sm:h-72 bg-primary/5 rounded-full blur-[60px] sm:blur-[100px] pointer-events-none"></div>
+  <div class="absolute bottom-0 right-1/4 w-48 h-48 sm:w-72 sm:h-72 bg-accent/5 rounded-full blur-[60px] sm:blur-[100px] pointer-events-none"></div>
 
   <div class="max-w-2xl mx-auto px-4 sm:px-6 relative z-10">
     <!-- Título -->
-    <h2
-      class="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-3 sm:mb-4 text-center opacity-0 animate-fade-up"
-      data-i18n="form.title"
-    >
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-3 sm:mb-4 text-center opacity-0 animate-fade-up" data-i18n="form.title">
       Déjanos tus datos
     </h2>
 
-    <p
-      class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-8 sm:mb-10 text-center opacity-0 animate-fade-up delay-200"
-      data-i18n="form.subtitle"
-    >
+    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-8 sm:mb-10 text-center opacity-0 animate-fade-up delay-200" data-i18n="form.subtitle">
       Te responderemos lo más rápido posible.
     </p>
 
-    <!-- Card CTA - Click para abrir formulario -->
-    <!-- Formulario de HubSpot -->
-    <div id="hubspot-form-wrapper" class="relative z-10 w-full text-left">
-      <div
-        class="hs-form-frame"
-        data-region="na1"
-        data-form-id="f56d785d-930d-4071-9769-7c0800052a6c"
-        data-portal-id="51192597"
-      >
-        <!-- HubSpot se inyectará aquí -->
-      </div>
-    </div>
+    <!-- Contenedor del Formulario con efecto Hover Premium -->
+    <div class="form-card relative z-10 w-full text-left bg-white dark:bg-slate-900 p-6 sm:p-10 rounded-[2rem] border border-blue-50 dark:border-slate-800 shadow-[0_10px_40px_-10px_rgba(0,154,246,0.15)] transition-all duration-500 opacity-0 animate-fade-up delay-300 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_20px_60px_-15px_rgba(0,154,246,0.3)] hover:border-blue-100 dark:hover:border-slate-700">
+      
+      <!-- Contenedor donde JS inyectará el form libre de iframe -->
+      <div id="hubspot-form-container" class="hs-form-frame w-full"></div>
 
-    <!-- Card del Formulario (oculta inicialmente) -->
-    <div
-      id="form-container"
-      class="form-card group relative hidden
-          bg-white/90 dark:bg-slate-800/60
-            backdrop-blur-md
-            p-5 sm:p-6 md:p-8
-            rounded-xl sm:rounded-2xl
-            border border-slate-200 dark:border-slate-700
-            transition-all duration-500
-            shadow-2xl shadow-primary/10
-            overflow-hidden"
-    >
-      <!-- Header del formulario con botón cerrar -->
-      <div class="flex items-center justify-between mb-6">
-        <h3
-          class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white"
-          data-i18n="form.formTitle"
-        >
-          Formulario de contacto
-        </h3>
-        <button
-          id="close-form-btn"
-          class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors"
-          aria-label="Cerrar formulario"
-        >
-          <span
-            class="material-symbols-outlined text-slate-500 dark:text-slate-400"
-            >close</span
-          >
-        </button>
-      </div>
-
-      <!-- Glow -->
-      <div
-        class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
-      >
-      </div>
-
-      <!-- FORM - Inicialmente vacío, se carga dinámicamente -->
-      <div id="hubspot-form-wrapper" class="w-full text-left">
-        <!-- El formulario de HubSpot se inyectará aquí -->
-      </div>
     </div>
   </div>
 </section>
 
-<!-- HubSpot Script (cargado una sola vez) -->
-<script is:inline src="https://js.hsforms.net/forms/embed/51192597.js"></script>
+<!-- Script v2 para control avanzado -->
+<script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/embed/v2.js" is:inline></script>
 
 <!-- JS interacción y traducciones -->
 <script is:inline>
   document.addEventListener("DOMContentLoaded", () => {
-    const triggerCard = document.getElementById("form-trigger-card");
-    const formContainer = document.getElementById("form-container");
-    const closeBtn = document.getElementById("close-form-btn");
-    const hubspotWrapper = document.getElementById("hubspot-form-wrapper");
-    let formLoaded = false;
+    
+    // === 1. INYECTAR FORMULARIO HUBSPOT SIN IFRAME ===
+    if (window.hbspt) {
+      window.hbspt.forms.create({
+        region: "na1",
+        portalId: "51192597",
+        formId: "5b4d4907-cf71-4e79-82a9-f88d7951dae3",
+        target: "#hubspot-form-container",
+        css: "", 
+        cssRequired: "" 
+      });
+    }
 
-    // === TRADUCCIÓN MANUAL DEL FORMULARIO ===
+    // === 2. TRADUCCIÓN MANUAL DEL FORMULARIO ===
     function applyTranslations() {
-      const getLang =
-        window.__getLanguage || (() => document.documentElement.lang || "es");
+      const getLang = window.__getLanguage || (() => document.documentElement.lang || "es");
       const currentLang = getLang();
 
-      // Forzar re-aplicación de traducciones en elementos dinámicos
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        const translation = getNestedTranslation(
-          window.TRANSLATIONS,
-          currentLang,
-          key,
-        );
+        const translation = getNestedTranslation(window.TRANSLATIONS, currentLang, key);
         if (translation) {
           el.textContent = translation;
         }
       });
     }
 
-    // Helper para obtener traducciones anidadas
     function getNestedTranslation(obj, lang, key) {
       if (!obj || !obj[lang]) return null;
       const keys = key.split(".");
@@ -135,125 +73,90 @@
       return typeof current === "string" ? current : null;
     }
 
-    // Aplicar traducciones al cargar
     applyTranslations();
-
-    // Escuchar cambios de idioma
-    window.addEventListener("languagechange", (event) => {
-      applyTranslations();
-    });
-
-    // === CARGAR FORMULARIO HUBSPOT ===
-    function loadHubSpotForm() {
-      if (formLoaded) return;
-
-      // Limpiar wrapper
-      hubspotWrapper.innerHTML = "";
-
-      // Crear el div con los atributos de HubSpot
-      const formDiv = document.createElement("div");
-      formDiv.className = "hs-form-frame";
-      formDiv.setAttribute("data-region", "na1");
-      formDiv.setAttribute(
-        "data-form-id",
-        "f56d785d-930d-4071-9769-7c0800052a6c",
-      );
-      formDiv.setAttribute("data-portal-id", "51192597");
-
-      hubspotWrapper.appendChild(formDiv);
-
-      // Re-inicializar HubSpot si está disponible
-      if (window.hbspt) {
-        window.hbspt.forms.create({
-          region: "na1",
-          portalId: "51192597",
-          formId: "f56d785d-930d-4071-9769-7c0800052a6c",
-          target: "#hubspot-form-wrapper .hs-form-frame",
-        });
-      }
-
-      formLoaded = true;
-    }
-
-    // === INTERACCIÓN ABRIR/CERRAR FORMULARIO ===
-    triggerCard?.addEventListener("click", () => {
-      triggerCard.classList.add("hidden");
-      formContainer?.classList.remove("hidden");
-      formContainer?.classList.add("animate-fade-up");
-
-      // Cargar el formulario de HubSpot
-      loadHubSpotForm();
-
-      // Scroll suave al formulario
-      setTimeout(() => {
-        formContainer?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 100);
-    });
-
-    closeBtn?.addEventListener("click", () => {
-      formContainer?.classList.add("hidden");
-      formContainer?.classList.remove("animate-fade-up");
-      triggerCard?.classList.remove("hidden");
-      triggerCard?.classList.add("animate-fade-up");
-
-      // Scroll suave a la card
-      setTimeout(() => {
-        triggerCard?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 100);
-    });
-
-    // Focus glow
-    document.addEventListener("focusin", (e) => {
-      if (e.target.closest(".hs-form-frame")) {
-        document.querySelector(".form-card")?.classList.add("active-form");
-      }
-    });
-
-    document.addEventListener("focusout", (e) => {
-      if (e.target.closest(".hs-form-frame")) {
-        document.querySelector(".form-card")?.classList.remove("active-form");
-      }
-    });
+    window.addEventListener("languagechange", (event) => applyTranslations());
   });
 </script>
 
-<!-- Animaciones y Estilos HubSpot -->
+<!-- Animaciones y Estilos HubSpot Forzados -->
 <style>
   /* === Animaciones === */
   @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up { animation: fadeUp 0.6s ease forwards; }
+  .delay-200 { animation-delay: 0.15s; }
+  .delay-300 { animation-delay: 0.25s; }
+
+  /* === ESTILOS GLOBALES HUBSPOT (MODO CLARO Y ESTRUCTURA) === */
+  .hs-form-frame form {
+    width: 100% !important;
+    font-family: inherit !important;
+  }
+  
+  .hs-form-frame .hs-form-field {
+    margin-bottom: 1.5rem !important;
   }
 
-  .animate-fade-up {
-    animation: fadeUp 0.6s ease forwards;
+  .hs-form-frame label {
+    display: block !important;
+    color: #334155 !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.5rem !important;
+    font-size: 0.875rem !important; 
   }
 
-  .delay-200 {
-    animation-delay: 0.15s;
+  .hs-form-frame input[type="text"],
+  .hs-form-frame input[type="email"],
+  .hs-form-frame input[type="tel"],
+  .hs-form-frame textarea,
+  .hs-form-frame select {
+    width: 100% !important;
+    background-color: #f8fafc !important; 
+    border: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+    border-radius: 1rem !important;
+    padding: 0.875rem 1.25rem !important;
+    font-size: 1rem !important;
+    transition: all 0.3s ease !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
   }
 
-  .delay-300 {
-    animation-delay: 0.25s;
+  .hs-form-frame input:focus,
+  .hs-form-frame textarea:focus,
+  .hs-form-frame select:focus {
+    outline: none !important;
+    border-color: #009af6 !important; 
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(0, 154, 246, 0.1) !important;
   }
 
-  /* === HubSpot Dark Mode Overrides === */
-  :global(.dark) .hs-form-frame .hs-form-field > label,
-  :global(.dark) .hs-form-frame .hs-form-field label,
+  .hs-form-frame .hs-button {
+    background-color: #009af6 !important; 
+    color: white !important;
+    border: none !important;
+    font-weight: 700 !important;
+    border-radius: 9999px !important;
+    padding: 1rem 2rem !important;
+    width: 100% !important;
+    font-size: 1rem !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    margin-top: 1rem !important;
+    box-shadow: 0 4px 14px 0 rgba(0, 154, 246, 0.39) !important;
+  }
+
+  .hs-form-frame .hs-button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(0, 154, 246, 0.45) !important;
+    background-color: #008be0 !important;
+  }
+
+  /* === ESTILOS HUBSPOT (MODO OSCURO) === */
   :global(.dark) .hs-form-frame label {
     color: #e2e8f0 !important;
-    font-weight: 600 !important;
-  }
-
-  :global(.dark) .hs-form-frame input::placeholder,
-  :global(.dark) .hs-form-frame textarea::placeholder {
-    color: #94a3b8 !important;
   }
 
   :global(.dark) .hs-form-frame input[type="text"],
@@ -262,74 +165,18 @@
   :global(.dark) .hs-form-frame textarea,
   :global(.dark) .hs-form-frame select {
     background-color: #1e293b !important;
-    border-color: #475569 !important;
+    border-color: #334155 !important;
     color: #f1f5f9 !important;
   }
 
   :global(.dark) .hs-form-frame input:focus,
   :global(.dark) .hs-form-frame textarea:focus,
   :global(.dark) .hs-form-frame select:focus {
-    border-color: var(--color-primary, #009af6) !important;
-    box-shadow: 0 0 0 3px rgba(0, 154, 246, 0.2) !important;
+    background-color: #0f172a !important;
   }
 
-  :global(.dark) .hs-form-frame .hs-form-required {
-    color: #f87171 !important;
-  }
-
-  :global(.dark) .hs-form-frame .hs-field-desc {
-    color: #94a3b8 !important;
-  }
-
-  :global(.dark) .hs-form-frame .hs-error-msgs label {
-    color: #f87171 !important;
-  }
-
-  :global(.dark) .hs-form-frame .hs-button {
-    background-color: var(--color-primary, #009af6) !important;
-    color: white !important;
-    border: none !important;
-    font-weight: 700 !important;
-    border-radius: 0.75rem !important;
-    transition: all 0.3s ease !important;
-  }
-
-  :global(.dark) .hs-form-frame .hs-button:hover {
-    transform: scale(1.02) !important;
-    box-shadow: 0 10px 25px -5px rgba(0, 154, 246, 0.4) !important;
-  }
-
-  :global(.dark) .hs-form-frame .hs-input[type="checkbox"] + span,
-  :global(.dark) .hs-form-frame .hs-input[type="radio"] + span {
-    color: #e2e8f0 !important;
-  }
-
-  :global(.dark) .hs-form-frame .legal-consent-container,
-  :global(.dark) .hs-form-frame .hs-richtext {
-    color: #cbd5e1 !important;
-  }
-
-  :global(.dark) .hs-form-frame select option {
-    background-color: #1e293b !important;
-    color: #f1f5f9 !important;
-  }
-
-  :global(.dark) .hs-form-frame .hs-fieldtype-intl-phone select {
-    background-color: #1e293b !important;
-    color: #f1f5f9 !important;
-    border-color: #475569 !important;
-  }
-
-  .hs-form-frame input,
-  .hs-form-frame textarea,
-  .hs-form-frame select {
-    border-radius: 0.5rem !important;
-    padding: 0.75rem 1rem !important;
-    transition: all 0.3s ease !important;
-  }
-
-  .hs-form-frame .hs-button {
-    padding: 0.875rem 2rem !important;
-    width: 100% !important;
+  :global(.dark) .hs-form-frame input::placeholder,
+  :global(.dark) .hs-form-frame textarea::placeholder {
+    color: #64748b !important;
   }
 </style>

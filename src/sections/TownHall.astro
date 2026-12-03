@@ -1,0 +1,131 @@
+
+<section
+  id="town-hall"
+  class="relative overflow-hidden bg-background-light dark:bg-background-dark pt-10 pb-6 md:pt-14 md:pb-8"
+>
+  <!-- Fondo decorativo -->
+  <div
+    class="absolute inset-0 opacity-20 pointer-events-none"
+    aria-hidden="true"
+    style="background-image: radial-gradient(circle, #38bdf8 1px, transparent 1px); background-size: 32px 32%;"
+  ></div>
+
+  <!-- Brillos decorativos -->
+  <div
+    class="absolute -top-24 left-1/4 w-64 h-64 rounded-full bg-primary/10 blur-3xl pointer-events-none animate-pulse"
+    aria-hidden="true"
+  ></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+    <!-- Encabezado -->
+    <div class="text-center mb-7 md:mb-9 townhall-reveal">
+      <span
+        class="text-primary font-bold text-[10px] sm:text-xs mb-2 block tracking-[0.2em] uppercase"
+        data-i18n="townHall.eyebrow"
+      >
+        METNET · MICROSOFT TEAMS
+      </span>
+
+      <h2
+        class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3"
+      >
+        <span data-i18n="townHall.title">Evento</span>
+        <span class="text-primary" data-i18n="townHall.highlight">
+          en vivo
+        </span>
+      </h2>
+
+      <p
+        class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto px-2"
+        data-i18n="townHall.intro"
+      >
+        Conéctate y participa en nuestros encuentros y transmisiones.
+      </p>
+    </div>
+
+    <!-- Reproductor -->
+    <div class="max-w-4xl mx-auto townhall-player-reveal">
+      <div
+        class="townhall-frame relative rounded-xl md:rounded-2xl bg-white dark:bg-slate-900 p-1.5 sm:p-2 border border-slate-200 dark:border-slate-700 shadow-lg shadow-slate-200/40 dark:shadow-black/20"
+      >
+        <!-- Borde animado -->
+        <div
+          class="townhall-glow absolute inset-0 rounded-xl md:rounded-2xl pointer-events-none"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="relative aspect-video w-full overflow-hidden rounded-lg md:rounded-xl bg-slate-950"
+        >
+          <iframe
+            src="https://teams.microsoft.com/convene/townhall?eventId=bdb01ccf-7f20-4487-b2f9-65c418f55e17@54eb4e14-db9e-4bdf-9198-cf5160391b05"
+            title="MetNet Microsoft Teams Town Hall"
+            class="w-full h-full border-0"
+            allow="autoplay; camera; microphone"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Mensaje informativo -->
+      <p
+        class="mt-3 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400"
+        data-i18n="townHall.notice"
+      >
+        La transmisión estará disponible durante el evento.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* Entrada suave del encabezado */
+  .townhall-reveal {
+    animation: townhall-fade-up 0.7s ease-out both;
+  }
+
+  /* Entrada del reproductor con un pequeño retraso */
+  .townhall-player-reveal {
+    animation: townhall-fade-up 0.9s ease-out 0.15s both;
+  }
+
+  /* Brillo sutil alrededor del reproductor */
+  .townhall-glow {
+    border: 1px solid rgb(56 189 248 / 0%);
+    transition:
+      border-color 0.5s ease,
+      box-shadow 0.5s ease;
+  }
+
+  .townhall-frame:hover .townhall-glow {
+    border-color: rgb(56 189 248 / 45%);
+    box-shadow: 0 0 22px rgb(56 189 248 / 12%);
+  }
+
+  @keyframes townhall-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Respetar las preferencias de accesibilidad */
+  @media (prefers-reduced-motion: reduce) {
+    .townhall-reveal,
+    .townhall-player-reveal {
+      animation: none;
+    }
+
+    .townhall-glow {
+      transition: none;
+    }
+  }
+</style>
